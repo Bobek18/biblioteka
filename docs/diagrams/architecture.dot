@@ -1,0 +1,24 @@
+digraph Arch {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.4, ranksep=0.45, pad=0.3, label="Архітектура застосунку (багатошарова, клієнт-сервер, REST)", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#eef4f1", color="#2f5d50"];
+  edge [color="#555555", fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_fe { label="Frontend — React 19 + Vite (SPA)"; style=rounded; color="#36507a";
+    node [fillcolor="#e2edf6", color="#36507a"];
+    pub [label="Клієнтська частина\nКаталог · Книга · Реєстрація · Кабінет читача"];
+    adm [label="Адмін-панель\nОгляд · Видачі · Фонд · Читачі · Звіти · Тарифи"];
+    apiC [label="api/client.js (fetch + JWT)\nAuthContext"];
+    pub -> apiC; adm -> apiC;
+  }
+  subgraph cluster_be { label="Backend — Node.js + Express"; style=rounded; color="#2f5d50";
+    mw [label="Middleware: CORS, JSON, authenticate (JWT), authorize (ролі), errorHandler"];
+    ctrl [label="Routes + Controllers (GRASP Controller)\n/api/books, /readers, /loans, /reports, /settings, /me, /auth"];
+    svc [label="Сервіси: LoanService «Facade», CatalogService, ReaderService, ReportService, AuthService"];
+    pat [label="Доменна логіка — GoF-патерни\nFactory Method · Strategy · Decorator · State · Observer · Template Method · Builder", fillcolor="#fff2a8"];
+    rep [label="Repositories (BaseRepository і нащадки)"];
+    db  [label="Database «Singleton» (better-sqlite3)", fillcolor="#f6c6d6"];
+    mw -> ctrl -> svc -> pat; svc -> rep -> db; pat -> db [style=dashed, label="observers, reports"];
+  }
+  sqlite [shape=cylinder, label="SQLite\nlibrary.db", fillcolor="#f4f1ea", color="#8c2f39"];
+  apiC -> mw [label="HTTP/JSON (REST)", color="#36507a", penwidth=1.5];
+  db -> sqlite;
+}

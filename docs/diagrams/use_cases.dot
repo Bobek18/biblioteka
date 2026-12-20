@@ -1,0 +1,49 @@
+digraph UseCases {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=12, nodesep=0.25, ranksep=1.1, pad=0.3, bgcolor="white", label="Use Case діаграма системи «Бібліотека» (абонемент)", labelloc=t, fontsize=16];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowhead=none, color="#555555"];
+
+  guest  [shape=none, label="☺\nГість", fontsize=13];
+  reader [shape=none, label="☺\nЧитач", fontsize=13];
+  lib    [shape=none, label="☺\nБібліотекар", fontsize=13];
+  admin  [shape=none, label="☺\nАдміністратор", fontsize=13];
+  timer  [shape=none, label="⏱\nПланувальник\n(система)", fontsize=12];
+
+  admin -> lib [arrowhead=empty, style=solid, label="узагальнення", constraint=false];
+  reader -> guest [arrowhead=empty, label="узагальнення", constraint=false];
+
+  subgraph cluster_sys {
+    label="Система абонемента бібліотеки"; style="rounded"; color="#2f5d50"; fontsize=13;
+    node [shape=ellipse, style=filled, fillcolor="#eef4f1", color="#2f5d50"];
+    uc1 [label="Переглядати каталог,\nшукати і фільтрувати книги"];
+    uc2 [label="Зареєструватися\nв картотеці"];
+    uc3 [label="Увійти в систему"];
+    uc4 [label="Розрахувати вартість\nпрокату (зі знижкою)"];
+    uc5 [label="Переглядати свої видачі\nта історію звернень"];
+    uc6 [label="Отримувати сповіщення"];
+    uc7 [label="Видати книгу\n(прийняти заставу)"];
+    uc8 [label="Прийняти повернення\n(оплата, повернення застави)"];
+    uc9 [label="Нарахувати штраф\nза пошкодження / прострочення"];
+    uc10 [label="Продовжити термін\nпрокату"];
+    uc11 [label="Списати втрачену книгу"];
+    uc12 [label="Вести картотеку читачів"];
+    uc13 [label="Керувати книжковим фондом\n(книги, примірники, жанри)"];
+    uc14 [label="Формувати звіти:\nфонд, видані/прострочені, фінанси"];
+    uc15 [label="Налаштовувати тарифи,\nштрафи і знижки категорій"];
+    uc16 [label="Перевіряти прострочені\nвидачі"];
+    uc17 [label="Застосувати знижку\nкатегорії читача"];
+  }
+
+  guest -> uc1; guest -> uc2; guest -> uc3;
+  reader -> uc4; reader -> uc5; reader -> uc6;
+  lib -> uc7; lib -> uc8; lib -> uc10; lib -> uc11; lib -> uc12; lib -> uc13; lib -> uc14;
+  admin -> uc15;
+  timer -> uc16;
+
+  edge [style=dashed, arrowhead=vee, color="#8c2f39", fontcolor="#8c2f39"];
+  uc8 -> uc9 [label="«extend»", dir=back, arrowtail=vee];
+  uc8 -> uc17 [label="«include»"];
+  uc4 -> uc17 [label="«include»"];
+  uc16 -> uc6 [label="«include»"];
+  uc7 -> uc6 [label="«include»"];
+}

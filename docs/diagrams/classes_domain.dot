@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, splines=ortho, nodesep=0.35, ranksep=0.6, fontname="DejaVu Sans", pad=0.3, label="Модель предметної області (сутності БД)", labelloc=t, fontsize=18];
+node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+Book [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Book</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id: int<BR/>title: string<BR/>author: string<BR/>genre_id: int<BR/>value_class: enum<BR/>deposit: decimal<BR/>daily_rate: decimal</TD></TR></TABLE>>];
+Copy [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Copy</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id: int<BR/>book_id: int<BR/>inventory_no: string<BR/>status: available|issued|damaged|written_off</TD></TR></TABLE>>];
+Genre [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Genre</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id: int<BR/>name: string</TD></TR></TABLE>>];
+Reader [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Reader</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id: int<BR/>last_name, first_name, middle_name<BR/>address: string<BR/>phone: string<BR/>category_code: string</TD></TR></TABLE>>];
+ReaderCategory [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>ReaderCategory</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">code: string<BR/>name: string<BR/>discount_pct: decimal<BR/>max_books: int</TD></TR></TABLE>>];
+Loan [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Loan</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id: int<BR/>copy_id, reader_id<BR/>issue_date, expected_return<BR/>actual_return<BR/>status<BR/>deposit_paid, rental_cost<BR/>discount_amount, fine_amount</TD></TR></TABLE>>];
+Fine [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Fine</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">loan_id: int<BR/>type: overdue|damage_minor|damage_major|lost<BR/>amount: decimal</TD></TR></TABLE>>];
+Transaction [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>Transaction</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">type: deposit_in|deposit_out|rental|fine<BR/>amount: decimal<BR/>created_at</TD></TR></TABLE>>];
+User [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" COLOR="#555555"><TR><TD BGCOLOR="#f4f1ea"><FONT POINT-SIZE="8">«entity»</FONT><BR/><B>User</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">email: string<BR/>password_hash<BR/>role: admin|librarian|reader<BR/>reader_id: int</TD></TR></TABLE>>];
+Copy -> Book [arrowhead=none, taillabel="*", headlabel="1"];
+Book -> Genre [arrowhead=none, taillabel="*", headlabel="1"];
+Reader -> ReaderCategory [arrowhead=none, taillabel="*", headlabel="1"];
+Loan -> Copy [arrowhead=none, taillabel="*", headlabel="1"];
+Loan -> Reader [arrowhead=none, taillabel="*", headlabel="1"];
+Fine -> Loan [arrowhead=none, taillabel="*", headlabel="1"];
+Transaction -> Loan [arrowhead=none, taillabel="*", headlabel="0..1"];
+User -> Reader [arrowhead=none, taillabel="0..1", headlabel="0..1"];
+legend [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" COLOR="#555555"><TR><TD COLSPAN="2"><B>Позначення</B></TD></TR><TR><TD BGCOLOR="#f4f1ea" WIDTH="22"> </TD><TD ALIGN="LEFT">Доменні сутності (таблиці БД)</TD></TR></TABLE>>];
+
+}
