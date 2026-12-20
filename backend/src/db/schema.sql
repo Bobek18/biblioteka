@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS loans (
   discount_amount     REAL DEFAULT 0,    -- знижка для категорії
   fine_amount         REAL DEFAULT 0,    -- сума штрафів
   deposit_returned    REAL DEFAULT 0,    -- повернено застави
+  overdue_notified    INTEGER NOT NULL DEFAULT 0,
   issued_by           INTEGER REFERENCES users(id)
 );
 
